@@ -41,7 +41,7 @@ A multi-agent equity-research pipeline with cost-governed model routing and a ca
 
 <sub>#computer-vision #adversarial-robustness #model-compression #pytorch</sub>
 
-PyTorch and NumPy code I wrote across computer vision, adversarial attacks and forecasting, with 225 tests. One result I like is that static INT8 quantisation made a ResNet-18 3.95 times smaller and 1.52 times faster at the same accuracy.
+PyTorch and NumPy code I wrote across computer vision, adversarial attacks and forecasting, with 233 tests. One result I like is that static INT8 quantisation made a ResNet-18 3.95 times smaller and 1.52 times faster at the same accuracy.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/AdiMendelowitz/applied-ml/main/adversarial-ml-toolkit/experiments/results/fgsm_examples_by_eps.png" width="480" alt="Ten CIFAR-10 images attacked with FGSM at increasing strength, from 2/255 to 16/255. The changes are barely visible, yet almost every prediction flips to a wrong class.">
