@@ -11,6 +11,16 @@ I have six years of production machine learning behind me, most of it on telemet
 
 ## Selected work
 
+### [cd-ci-patchtst](https://github.com/AdiMendelowitz/cd-ci-patchtst)
+
+<sub>#time-series-forecasting #transformers #controlled-experiments #reproducible-research</sub>
+
+My paper in TMLR (2026) asks whether letting a forecasting model look at every channel at once is worth what it costs to train. On controlled synthetic data, accuracy stayed inside a 1% band fixed in advance, while a channel-dependent epoch on the ECL dataset took 6.7 times as long. The cheaper per-channel model was the better choice in every setting I tested, and the repository rebuilds every number in the paper in under a minute on a CPU.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdiMendelowitz/cd-ci-patchtst/main/paper/figures/heatmap.png" width="360" alt="Ratio of channel-dependent to channel-independent test error across nine synthetic settings, three channel counts by three correlation strengths. Every cell lies between 0.998 and 1.006, so neither mode is meaningfully more accurate.">
+</p>
+
 ### [static-malware-detection](https://github.com/AdiMendelowitz/static-malware-detection)
 
 <sub>#pyspark #databricks #xgboost #mlflow #temporal-evaluation</sub>
@@ -22,16 +32,6 @@ An XGBoost classifier for Windows malware, trained on features built with PySpar
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/static-malware-detection/main/assets/hero-dark.svg">
     <img src="https://raw.githubusercontent.com/AdiMendelowitz/static-malware-detection/main/assets/hero-light.svg" width="520" alt="At a threshold frozen before scoring, 82.90% of malware detected and 0.060% of benign files flagged on test weeks 53 to 64, and 0.99% of challenge files detected in the same weeks.">
   </picture>
-</p>
-
-### [cd-ci-patchtst](https://github.com/AdiMendelowitz/cd-ci-patchtst)
-
-<sub>#time-series-forecasting #transformers #controlled-experiments #reproducible-research</sub>
-
-My paper in TMLR (2026) asks whether letting a forecasting model look at every channel at once is worth what it costs to train. On controlled synthetic data, accuracy stayed inside a 1% band fixed in advance, while a channel-dependent epoch on the ECL dataset took 6.7 times as long. The cheaper per-channel model was the better choice in every setting I tested, and the repository rebuilds every number in the paper in under a minute on a CPU.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/AdiMendelowitz/cd-ci-patchtst/main/paper/figures/heatmap.png" width="360" alt="Ratio of channel-dependent to channel-independent test error across nine synthetic settings, three channel counts by three correlation strengths. Every cell lies between 0.998 and 1.006, so neither mode is meaningfully more accurate.">
 </p>
 
 ### [ab-test-forensics](https://github.com/AdiMendelowitz/ab-test-forensics)
