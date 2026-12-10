@@ -11,6 +11,19 @@ I have six years of production machine learning behind me, most of it on telemet
 
 ## Selected work
 
+### [static-malware-detection](https://github.com/AdiMendelowitz/static-malware-detection)
+
+<sub>#pyspark #databricks #xgboost #mlflow #temporal-evaluation</sub>
+
+An XGBoost classifier for Windows malware, trained on features built with PySpark on Databricks from 640,000 EMBER2024 records and tracked in MLflow, with a promotion gate on the Unity Catalog registry. The decision threshold was frozen on earlier weeks before the twelve test weeks were scored once, and on those weeks it detects 82.90% of malware while flagging 0.060% of benign files. The same model detects only 0.99% of the challenge files dated in those weeks, and the README reports that figure beside the headline, together with how the labels were checked.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/static-malware-detection/main/assets/hero-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/static-malware-detection/main/assets/hero-light.svg" width="520" alt="At a threshold frozen before scoring, 82.90% of malware detected and 0.060% of benign files flagged on test weeks 53 to 64, and 0.99% of challenge files detected in the same weeks.">
+  </picture>
+</p>
+
 ### [cd-ci-patchtst](https://github.com/AdiMendelowitz/cd-ci-patchtst)
 
 <sub>#time-series-forecasting #transformers #controlled-experiments #reproducible-research</sub>
@@ -64,7 +77,7 @@ flowchart LR
 
 After a B.Sc. in Mathematics, I spent six years in production ML. At SolarEdge I built a real-time thermal estimation system that cut overheating incidents 30% fleet-wide, traced a severe field failure to a heatsink defect and reduced those failures 60%, and then led the fleet data team monitoring millions of inverters and battery units. Before that, at GE Healthcare, I managed the continuous learning cycle for models on clinical speech and text data.
 
-The tools I use most are Python, SQL, PyTorch, scikit-learn, statsmodels, Databricks and AWS.
+The tools I use most are Python, SQL, PyTorch, scikit-learn, statsmodels, PySpark, Databricks, MLflow and AWS.
 
 ## Contact
 
