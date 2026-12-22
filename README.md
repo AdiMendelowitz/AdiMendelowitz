@@ -5,11 +5,18 @@
 [![TMLR 2026 paper](https://img.shields.io/badge/paper-TMLR%202026-b31b1b)](https://openreview.net/forum?id=aiUZ2y8UNl)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-adimendelowitz-2b6cb0)](https://www.linkedin.com/in/adimendelowitz)
 
-**Applied ML and senior data scientist. Forecasting, reliability, research.**
+**Senior data scientist and applied ML researcher.**
 
-Six years of production machine learning, most of it on telemetry from millions of solar inverters and batteries, and a sole-author paper published in TMLR (2026). Every project below links to its code, tests and results.
+I have six years of production machine learning behind me, most of it on telemetry from millions of solar inverters and batteries at SolarEdge, where my models fed maintenance, warranty and product decisions. Since December 2025 I have worked as an independent researcher, with a sole-author paper published in TMLR (2026). Each project below has its code, tests and results in the open, and each states its limits beside its headline number.
 
 ## At a glance
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/hero-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/hero-light.svg" width="760" alt="Six research areas with a headline number each: forecasting 6.7x cheaper training at equal accuracy, security ML 82.90% detected at 0.060% false positives, robustness 47.24% from 0.00%, experimentation 16.8% false positives found and fixed, LLM agents 0.565 on a planted signal, six agent skills.">
+  </picture>
+</p>
 
 | Project | Area | Headline result |
 | :-- | :-- | :-- |
@@ -24,21 +31,24 @@ Six years of production machine learning, most of it on telemetry from millions 
 
 ### [cd-ci-patchtst](https://github.com/AdiMendelowitz/cd-ci-patchtst)
 
-<sub>#time-series-forecasting #transformers #controlled-experiments #reproducible-research</sub>
+<sub>Time series forecasting, transformers, controlled experiments. PyTorch.</sub>
 
-My TMLR (2026) paper asks whether letting PatchTST see every channel at once is worth what it costs to train.
+My TMLR (2026) paper asks whether letting a PatchTST forecaster see every channel at once is worth what it costs to train. The answer lets a team choose the cheaper model with evidence.
 
 - Across every controlled setting, the two training modes stayed within ±1% of each other on test error.
 - A channel-dependent epoch on ECL took 6.7 times as long, 956 s against 143 s on a T4.
 - 639 training runs, and every number in the paper rebuilds in under a minute on a CPU.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdiMendelowitz/cd-ci-patchtst/main/paper/figures/heatmap.png" width="360" alt="Ratio of channel-dependent to channel-independent test error across nine synthetic settings, three channel counts by three correlation strengths. Every cell lies between 0.998 and 1.006, so neither mode is meaningfully more accurate.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/paper-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/paper-light.svg" width="760" alt="Channel-independent PatchTST trains an epoch in 143 s against 956 s, 6.7x less, with test error within 1% in every setting, over 639 GPU runs.">
+  </picture>
 </p>
 
 ### [static-malware-detection](https://github.com/AdiMendelowitz/static-malware-detection)
 
-<sub>#pyspark #databricks #xgboost #mlflow #temporal-evaluation</sub>
+<sub>Production ML pipeline, temporal evaluation. PySpark, Databricks, XGBoost, MLflow.</sub>
 
 An XGBoost classifier for Windows malware, built with PySpark on Databricks from 640,000 EMBER2024 records with 2,568 features each, tracked in MLflow and promoted through a Unity Catalog gate.
 
@@ -48,14 +58,14 @@ An XGBoost classifier for Windows malware, built with PySpark on Databricks from
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/static-malware-detection/main/assets/hero-dark.svg">
-    <img src="https://raw.githubusercontent.com/AdiMendelowitz/static-malware-detection/main/assets/hero-light.svg" width="520" alt="At a threshold frozen before scoring, 82.90% of malware detected and 0.060% of benign files flagged on test weeks 53 to 64, and 0.99% of challenge files detected in the same weeks.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/malware-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/malware-light.svg" width="760" alt="PySpark to a Delta table, XGBoost tracked in MLflow, a gate and a champion model. 82.90% detected at 0.060% benign flagged, ROC AUC 0.9972, and 0.99% of challenge files detected.">
   </picture>
 </p>
 
 ### [applied-ml](https://github.com/AdiMendelowitz/applied-ml)
 
-<sub>#computer-vision #adversarial-robustness #model-compression #pytorch</sub>
+<sub>Computer vision, adversarial robustness, model compression. PyTorch, NumPy.</sub>
 
 PyTorch and NumPy implementations across computer vision, adversarial attacks and forecasting, with 233 tests.
 
@@ -64,14 +74,17 @@ PyTorch and NumPy implementations across computer vision, adversarial attacks an
 - Static INT8 quantisation makes it 3.95 times smaller and 1.52 times faster at the same accuracy.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdiMendelowitz/applied-ml/main/adversarial-ml-toolkit/experiments/results/fgsm_examples_by_eps.png" width="480" alt="Ten CIFAR-10 images attacked with FGSM at increasing strength, from 2/255 to 16/255. The changes are barely visible, yet almost every prediction flips to a wrong class.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/appml-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/appml-light.svg" width="760" alt="ResNet-18 at 93.4% clean, 0.00% under PGD-20, 47.24% after PGD training; 3.95x smaller with INT8; 233 tests.">
+  </picture>
 </p>
 
 ### [ab-test-forensics](https://github.com/AdiMendelowitz/ab-test-forensics)
 
-<sub>#experimentation #delta-method #power-analysis #simulation</sub>
+<sub>Experimentation, power analysis, variance estimation. Python, simulation.</sub>
 
-Three case studies of A/B tests that reach the wrong decision, each on data with a known ground truth so the damage can be measured. The [blog series](https://blog.adimendelowitz.dev/) walks through each one.
+Three case studies of A/B tests that reach the wrong product decision, each on data with a known ground truth so the cost of the error can be measured and the fix shown. The [blog series](https://blog.adimendelowitz.dev/) walks through each one.
 
 - Lost scan logs take false positives from 5.1% to 10.7%, measured over 5,000 simulated experiments per scenario.
 - Testing impressions as independent rejects a true null in 16.8% of 400 A/A splits of real readers, where the user-level delta method keeps 4.5%.
@@ -79,14 +92,14 @@ Three case studies of A/B tests that reach the wrong decision, each on data with
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/ab-test-forensics/main/.github/readme/dark/stats.svg">
-    <img src="https://raw.githubusercontent.com/AdiMendelowitz/ab-test-forensics/main/.github/readme/light/stats.svg" width="640" alt="Case 01 dashboard 10.7% false positives; Case 02 per impression 16.8%; Case 03 per hour 53.0%; all at nominal 5%. Case 01 SRM on scans chi-square 85.6; routing chi-square 0.38.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/ab-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/ab-light.svg" width="760" alt="False positives at a nominal 5%: 10.7% against 5.1% for lost logs, 16.8% against 4.5% for a ratio metric, 53.0% against 4.8% for time units.">
   </picture>
 </p>
 
 ### [agentic-equity-research](https://github.com/AdiMendelowitz/agentic-equity-research)
 
-<sub>#llm-agents #evaluation #calibration #cost-control</sub>
+<sub>LLM agents, evaluation, calibration, cost control. LangGraph, LightGBM.</sub>
 
 A five-agent LangGraph research pipeline behind a calibrated ML gate that may abstain, with an [evaluation report](https://adimendelowitz.github.io/agentic-equity-research/) rebuilt on every push.
 
@@ -94,35 +107,46 @@ A five-agent LangGraph research pipeline behind a calibrated ML gate that may ab
 - The gate is a LightGBM and logistic-regression ensemble on 37 features, calibrated out of fold, with a 15% holdout behind purged folds.
 - Model calls are routed like orders, and free providers served 86.0% of 16.3M tokens across 7,033 calls.
 
-```mermaid
-flowchart LR
-    A[Indicators] --> B[Five agents] --> C[Synthesis] --> D{ML gate}
-    D --> E[Prediction]
-    D -.-> F[Abstain]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/ag-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/ag-light.svg" width="760" alt="Indicators feed five agents, synthesis and a calibrated ML gate that predicts or abstains. 0.565 balanced accuracy on a planted signal, 37 features, 86.0% of 16.3M tokens on free models.">
+  </picture>
+</p>
 
 ### [instrumented_skills](https://github.com/AdiMendelowitz/instrumented_skills)
 
-<sub>#agent-workflows #evals #retrieval #session-memory</sub>
+<sub>Developer tooling, retrieval, evaluation. Python standard library.</sub>
 
 Six Claude Code skills that write their state to disk and read it back before acting, so the next session starts from what the last one settled. The [blog series](https://blog.adimendelowitz.dev/skills/intro.html) explains each one.
 
 - BM25 search over the logs with the standard library only, and no model call.
 - Tested in CI on Linux and Windows with Python 3.12, 3.13 and 3.15.
 
-```mermaid
-flowchart LR
-    A[Read the log] --> B[Do the work]
-    B --> C[Update the log]
-    C -. next session .-> A
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/skills-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/skills-light.svg" width="760" alt="Read the log, do the work, update the log, and the next session starts from what the last one settled. 6 skills, 0 model calls in retrieval, CI on Linux and Windows.">
+  </picture>
+</p>
 
 ## Background
 
-- B.Sc. in Mathematics, then six years of production ML.
-- At SolarEdge I built a real-time thermal estimation system that cut overheating incidents 30% fleet-wide, traced a field failure to a heatsink defect and cut those failures 60%, then led the fleet data team monitoring millions of inverters and batteries.
-- At GE Healthcare I managed the continuous learning cycle for models on clinical speech and text.
-- Tools I use most: Python, SQL, PyTorch, scikit-learn, statsmodels, PySpark, Databricks, MLflow and AWS.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/background-dark.svg">
+    <img src="https://raw.githubusercontent.com/AdiMendelowitz/AdiMendelowitz/main/assets/background-light.svg" width="760" alt="Six years of production ML, millions of inverters and batteries monitored, 30% fewer overheating incidents, 60% fewer of a severe failure, a sole-author TMLR paper with 639 GPU runs, six public research repositories.">
+  </picture>
+</p>
+
+- Six years of production ML across energy, healthcare and consumer tech, from fleet telemetry and clinical speech data to LLM pipelines.
+- At SolarEdge I built a thermal estimation model that cut overheating incidents 30% fleet-wide, traced a severe field failure to a heatsink defect and cut it 60%, and used cohort survival analysis to set a capacity cap that raised mean time between failures from 4.0 to 4.6 years.
+- I then led the fleet data team monitoring millions of inverters and batteries, and mentored a team of four to five.
+- At GE Healthcare I ran the continuous learning cycle for clinical speech and text models, each release scored against a 10,000-utterance ground truth.
+- My research covers forecasting, survival and reliability, anomaly detection, experimentation, computer vision, adversarial robustness, and LLM agents and their evaluation.
+- B.Sc. in Mathematics, The Open University of Israel, completed while working full-time.
+- English at C1 (IELTS Academic 8.0) and native Hebrew.
+- Tools I use most are Python, SQL, PyTorch, scikit-learn, statsmodels, PySpark, Databricks, MLflow and AWS.
 
 ## Contact
 
